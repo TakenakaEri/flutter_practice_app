@@ -52,17 +52,14 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Center(
         child: Column(
             children: [
-              Image.network('https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg'),
-              ElevatedButton(
-                child: Text('次へ'),
-                onPressed: () {
-                  // ここにボタンを押した時に呼ばれるコードを書く
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => NextPage('KBOYさん')),
-                  );
-                },
+              Container(
+                width: double.infinity,
+                child: Text(
+                    'KBOYさん',
+                    textAlign: TextAlign.center,
+                ),
               ),
+              Text('KGIRLさん'),
             ],
         ),
       ), // floatingActionButton: FloatingActionButton(
