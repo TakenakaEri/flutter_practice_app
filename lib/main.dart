@@ -37,10 +37,10 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
-  final myFocusNode=FocusNode();
-  final myController=TextEditingController();
-
-  String name ='';
+  // final myFocusNode=FocusNode();
+  // final myController=TextEditingController();
+  // String name ='';
+  final items=List<String>.generate(1000,(i)=>"Item $i");
 
   @override
   Widget build(BuildContext context) {
@@ -53,31 +53,13 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Container(
         width: double.infinity,
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: '名前',
-              ),
-              // onChangedを追加
-              onChanged: (text){
-                name=text;
-              },
-            ),
-            // onChangeを追加
-            TextField(
-              decoration: InputDecoration(
-                hintText: '趣味',
-              ),
-            ),
-            ElevatedButton(
-              child: Text('新規登録'),
-              onPressed: (){
-                // 新規登録
-                final hobbyText = myController.text;
-              },
-            ),
-          ],
+        child: ListView.builder(
+          itemCount: items.length,
+          itemBuilder: (context,index){
+            return ListTile(
+              title:Text('${items[index]}'),
+            );
+          },
         ),
       ),
     );
