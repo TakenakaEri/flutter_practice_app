@@ -37,6 +37,11 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+  final myFocusNode=FocusNode();
+  final myController=TextEditingController();
+
+  String name ='';
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -48,12 +53,31 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Container(
         width: double.infinity,
-        child: TextField(
-          decoration: InputDecoration(
-            border: InputBorder.none,
-            hintText:'Enter a search term',
-          ),
-          autofocus: true,
+        child: Column(
+          children: [
+            TextField(
+              decoration: InputDecoration(
+                hintText: '名前',
+              ),
+              // onChangedを追加
+              onChanged: (text){
+                name=text;
+              },
+            ),
+            // onChangeを追加
+            TextField(
+              decoration: InputDecoration(
+                hintText: '趣味',
+              ),
+            ),
+            ElevatedButton(
+              child: Text('新規登録'),
+              onPressed: (){
+                // 新規登録
+                final hobbyText = myController.text;
+              },
+            ),
+          ],
         ),
       ),
     );
